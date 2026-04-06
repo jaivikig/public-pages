@@ -1,0 +1,167 @@
+
+<!-- saved from url=(0068)file:///home/mi0031/Downloads/messaging_architecture_comparison.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.wrap { padding: 1.5rem 0; }
+.section-label { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-tertiary); margin-bottom: 12px; }
+
+/* Header row */
+.header-row { display: grid; grid-template-columns: 220px 1fr 1fr 1fr; gap: 1px; margin-bottom: 1px; }
+.col-head { padding: 10px 14px; font-size: 12px; font-weight: 500; color: var(--color-text-secondary); background: var(--color-background-secondary); }
+.col-head.winner { background: #E1F5EE; color: #085041; border-top: 2px solid #1D9E75; }
+
+/* Table body */
+.tbl { display: flex; flex-direction: column; gap: 1px; background: var(--color-border-tertiary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; }
+.row { display: grid; grid-template-columns: 220px 1fr 1fr 1fr; gap: 1px; }
+.row:last-child .cell { border-bottom: none; }
+.cell { padding: 11px 14px; background: var(--color-background-primary); font-size: 13px; color: var(--color-text-primary); line-height: 1.5; }
+.cell.metric { background: var(--color-background-secondary); font-weight: 500; font-size: 12px; color: var(--color-text-secondary); display: flex; align-items: flex-start; flex-direction: column; gap: 3px; }
+.cell.metric .sub { font-size: 11px; font-weight: 400; color: var(--color-text-tertiary); }
+.cell.winner-col { background: #f0faf6; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.g { background: #C0DD97; color: #27500A; }
+.y { background: #FAC775; color: #633806; }
+.r { background: #F7C1C1; color: #791F1F; }
+.b { background: #B5D4F4; color: #0C447C; }
+.num { font-family: var(--font-mono); font-size: 12px; }
+
+/* Kill cards */
+.kills { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.kill-card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; background: var(--color-background-primary); }
+.kill-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.kill-icon { width: 18px; height: 18px; border-radius: 50%; background: #F7C1C1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.kill-icon::after { content: ''; display: block; width: 8px; height: 2px; background: #A32D2D; border-radius: 1px; }
+.kill-reason { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+.kill-reason strong { color: var(--color-text-primary); font-weight: 500; }
+
+/* Winner block */
+.winner-block { border: 1.5px solid #1D9E75; border-radius: var(--border-radius-lg); padding: 18px 20px; margin-top: 16px; background: #f0faf6; }
+.winner-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.winner-badge { background: #1D9E75; color: #fff; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.winner-name { font-size: 16px; font-weight: 500; color: #085041; }
+.impl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.impl-card { background: #fff; border: 0.5px solid #9FE1CB; border-radius: var(--border-radius-md); padding: 12px 14px; }
+.impl-card-title { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; color: #0F6E56; margin-bottom: 6px; }
+.impl-card-body { font-size: 12px; color: #085041; line-height: 1.65; }
+.impl-card-body code { font-family: var(--font-mono); font-size: 11px; background: #E1F5EE; padding: 1px 4px; border-radius: 3px; color: #085041; }
+
+/* Cost projection */
+.cost-row { display: grid; grid-template-columns: 130px 1fr 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 6px; }
+.cost-label { font-size: 12px; color: var(--color-text-secondary); }
+.cost-bar-wrap { display: flex; align-items: center; gap: 8px; }
+.cost-bar { height: 20px; border-radius: 3px; min-width: 4px; }
+.cost-val { font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+
+@media (prefers-color-scheme: dark) {
+  .cell.winner-col { background: #052e22; }
+  .col-head.winner { background: #052e22; color: #9FE1CB; border-top-color: #1D9E75; }
+  .winner-block { background: #04281d; }
+  .impl-card { background: #062d21; border-color: #0F6E56; }
+  .impl-card-body code { background: #0a3d2a; }
+  .kill-icon { background: #4a1515; }
+}
+</style>
+</head><body><div class="wrap">
+  <p class="section-label">Deep Technical Comparison — 15k Brands / 60k Stores / ~300k Concurrent Devices</p>
+
+  <div class="header-row">
+    <div class="col-head"></div>
+    <div class="col-head">AWS IoT Core<br><span style="font-weight:400;color:var(--color-text-tertiary)">MQTT-based managed</span></div>
+    <div class="col-head">AppSync Event API<br><span style="font-weight:400;color:var(--color-text-tertiary)">Serverless WebSocket/GQL</span></div>
+    <div class="col-head winner">NATS JetStream<br><span style="font-weight:400">Self-hosted MOM</span></div>
+  </div>
+
+  <div class="tbl">
+    <div class="row">
+      <div class="cell metric">Latency p99<div class="sub">KOT critical path</div></div>
+      <div class="cell"><span class="badge y">~25–60ms</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">IoT Rule Engine adds routing overhead</span></div>
+      <div class="cell"><span class="badge r">~80–250ms</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">Lambda cold starts + API GW fanout</span></div>
+      <div class="cell winner-col"><span class="badge g">&lt;2ms core / 5ms JetStream ACK</span><br><span style="font-size:11px;color:#0F6E56;margin-top:3px;display:block">In-memory routing, no external hops</span></div>
+    </div>
+    <div class="row">
+      <div class="cell metric">16-hr Connection Stability<div class="sub">Heartbeat / keepalive</div></div>
+      <div class="cell"><span class="badge g">Excellent</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">MQTT PINGREQ/PINGRESP, LWT built-in. Designed for persistent IoT sessions.</span></div>
+      <div class="cell"><span class="badge r">Poor</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">WebSocket idle timeout ~2 hrs. Requires client-side reconnect logic. Not fit for hardware.</span></div>
+      <div class="cell winner-col"><span class="badge g">Excellent</span><br><span style="font-size:11px;color:#0F6E56;margin-top:3px;display:block">Configurable ping_interval. WebSocket + raw TCP. Survives network partitions with JetStream replay.</span></div>
+    </div>
+    <div class="row">
+      <div class="cell metric">Throughput ceiling<div class="sub">Msgs/sec at scale</div></div>
+      <div class="cell"><span class="badge y">~20k TPS/account</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">Default throttle. Service limits require quota increases per region.</span></div>
+      <div class="cell"><span class="badge r">Lambda-bound</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">Subscriber fanout via Lambda. Concurrent execution limits create back-pressure.</span></div>
+      <div class="cell winner-col"><span class="badge g">80M+ msgs/sec (clustered)</span><br><span style="font-size:11px;color:#0F6E56;margin-top:3px;display:block">Horizontal scale via clustering + leaf nodes. No external throttle.</span></div>
+    </div>
+    <div class="row">
+      <div class="cell metric">Cost @ 300k devices<div class="sub">Estimated monthly</div></div>
+      <div class="cell"><span class="num" style="color:#A32D2D;font-size:14px;font-weight:500">~$24,000–$32,000</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">$12,600 connectivity + $11–19k messaging @ ~50B msgs/mo. Rules Engine adds ~20%.</span></div>
+      <div class="cell"><span class="num" style="color:#A32D2D;font-size:14px;font-weight:500">~$18,000–$28,000</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">300k × 16hr × 30d = 8.64B conn-mins @ $1/M + event publish fees. Unpredictable spike risk.</span></div>
+      <div class="cell winner-col"><span class="num" style="color:#0F6E56;font-size:14px;font-weight:500">~$3,500–$6,000</span><br><span style="font-size:11px;color:#0F6E56;margin-top:3px;display:block">5-node r6i.xlarge cluster on EKS + EBS. Flat cost. Zero per-message fees. Predictable.</span></div>
+    </div>
+    <div class="row">
+      <div class="cell metric">Go Integration<div class="sub">Native DX, idiomatic</div></div>
+      <div class="cell"><span class="badge y">Fair</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">aws-sdk-go-v2 + iot-device-sdk. MQTT→GraphQL bridge is custom glue code.</span></div>
+      <div class="cell"><span class="badge y">Fair</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">No native Go server SDK. Requires Lambda resolvers or custom subscription handler.</span></div>
+      <div class="cell winner-col"><span class="badge g">Best-in-class</span><br><span style="font-size:11px;color:#0F6E56;margin-top:3px;display:block">nats.go is first-party, idiomatic Go. Context, goroutine-safe, typed handlers. Zero abstraction penalty.</span></div>
+    </div>
+    <div class="row">
+      <div class="cell metric">GraphQL Subscription Bridge<div class="sub">Event → GQL sub mapping</div></div>
+      <div class="cell"><span class="badge r">Requires heavy bridging</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">IoT Rule → SQS/Lambda → AppSync/WebSocket. Multi-hop latency. Operationally fragile.</span></div>
+      <div class="cell"><span class="badge g">Native</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">GQL subscriptions are first-class. But server-push initiation from Go requires workarounds.</span></div>
+      <div class="cell winner-col"><span class="badge g">Clean resolver pattern</span><br><span style="font-size:11px;color:#0F6E56;margin-top:3px;display:block">NATS subject → Go subscription resolver → GQL subscription channel. One direct pipe, no hops.</span></div>
+    </div>
+    <div class="row">
+      <div class="cell metric">Sunmi / POS Hardware<div class="sub">Flaky Wi-Fi tolerance</div></div>
+      <div class="cell"><span class="badge g">Excellent</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">MQTT QoS 1/2 + LWT. Native protocol for constrained devices. Sunmi SDK supported.</span></div>
+      <div class="cell"><span class="badge r">Poor</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">WebSocket only. No QoS. Hardware SDKs are minimal. Complex reconnect on embedded OS.</span></div>
+      <div class="cell winner-col"><span class="badge g">Excellent</span><br><span style="font-size:11px;color:#0F6E56;margin-top:3px;display:block">NATS MQTT broker (v2.2+) natively handles Sunmi. WebSocket for web/mobile. One cluster, two protocols.</span></div>
+    </div>
+    <div class="row">
+      <div class="cell metric">Delivery Guarantee<div class="sub">KOT at-least-once</div></div>
+      <div class="cell"><span class="badge g">QoS 1/2</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">MQTT QoS 2 = exactly-once. Persistent sessions survive reconnect.</span></div>
+      <div class="cell"><span class="badge y">Best-effort</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">No built-in persistence. Missed events during disconnect are lost without custom DDB polling.</span></div>
+      <div class="cell winner-col"><span class="badge g">JetStream at-least-once + replay</span><br><span style="font-size:11px;color:#0F6E56;margin-top:3px;display:block">Durable consumers, sequence numbers, KV store for state. Devices replay missed KOTs on reconnect.</span></div>
+    </div>
+    <div class="row">
+      <div class="cell metric">Operational Overhead<div class="sub">Managed vs self-hosted</div></div>
+      <div class="cell"><span class="badge b">Low (managed)</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">AWS-managed. But IoT Policy/Certificate management at 60k stores is operationally complex.</span></div>
+      <div class="cell"><span class="badge b">Very low (serverless)</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">Zero infra. But debugging live subscription issues is opaque. Cost spikes are invisible until billing.</span></div>
+      <div class="cell winner-col"><span class="badge y">Moderate (self-hosted)</span><br><span style="font-size:11px;color:#0F6E56;margin-top:3px;display:block">5-node Helm chart on EKS. NATS is operationally stable. Prometheus metrics + Grafana dashboards.</span></div>
+    </div>
+    <div class="row">
+      <div class="cell metric">Subject / Topic Hierarchy<div class="sub">Multi-tenant routing</div></div>
+      <div class="cell"><span class="badge y">MQTT topic tree</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">stores/{brandId}/{storeId}/kot. Wildcard subscriptions supported. Authorization via IoT Policies.</span></div>
+      <div class="cell"><span class="badge y">Channel-based</span><br><span style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px;display:block">AppSync channels map to GQL subscriptions. Filtering via resolvers. Limited wildcard support.</span></div>
+      <div class="cell winner-col"><span class="badge g">NATS subjects (perfect fit)</span><br><span style="font-size:11px;color:#0F6E56;margin-top:3px;display:block">brand.{id}.store.{id}.kot.created — native wildcards (* and &gt;). JetStream streams per domain. Account isolation built-in.</span></div>
+    </div>
+  </div>
+
+  <!-- Cost Projection Bar Chart -->
+  
+
+  <!-- Kill Logic -->
+  <div style="margin-top:24px;">
+    <p class="section-label">Elimination Rationale</p>
+    <div class="kills">
+      <div class="kill-card">
+        <div class="kill-title"><div class="kill-icon"></div>AWS IoT Core — Eliminated</div>
+        <div class="kill-reason">
+          <strong>Cost cliff at device scale.</strong> The $0.042/device/month connectivity fee scales linearly — 300k devices = $12,600/month before a single message is sent. Combined with per-message pricing at 50B+ msgs/month and Rules Engine overhead, the bill reaches $28k+/mo with no ceiling.<br><br>
+          <strong>GraphQL bridge is architecturally hostile.</strong> MQTT topics have no native path to GraphQL subscriptions. The canonical pattern (IoT Rule → SQS → Lambda → WebSocket) introduces 3+ hops, adding ~100–200ms to the critical KOT path and creating 3 additional failure domains.<br><br>
+          <strong>Certificate management nightmare.</strong> IoT Core requires per-device X.509 certificates. At 60k stores with 3–5 devices each, certificate rotation and revocation become a full-time operational burden.
+        </div>
+      </div>
+      <div class="kill-card">
+        <div class="kill-title"><div class="kill-icon"></div>AppSync Event API — Eliminated</div>
+        <div class="kill-reason">
+          <strong>16-hour connection requirement is a direct incompatibility.</strong> AppSync WebSocket connections have idle timeouts (~2 hours). Every Sunmi/KDS device would require reconnect logic, and reconnect storms across 60k stores would create unpredictable fanout spikes.<br><br>
+          <strong>Per-connection-minute pricing is existential at this scale.</strong> 300k devices × 960 min/day × 30 days = 8.64 billion connection-minutes/month. At $1/million, that's $8,640/month purely for idle connections — before any messages are sent. A traffic spike doubles the bill with no warning.<br><br>
+          <strong>Hardware (Sunmi/POS) has no viable path.</strong> Embedded Android and purpose-built POS hardware running AOSP or RTOS do not have robust WebSocket client support. There is no MQTT compatibility layer in AppSync.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner -->
+  
+</div>
+</body></html>
